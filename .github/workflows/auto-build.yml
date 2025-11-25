@@ -54,12 +54,18 @@ jobs:
           cd build/bin
           7z a ../../Aseprite-Windows-x64-${{ steps.get_version.outputs.version }}.zip *
 
-      - name: GH Release
-        uses: softprops/action-gh-release@v2
+      # - name: GH Release
+      #   uses: softprops/action-gh-release@v2
+      #   with:
+      #     name: Aseprite-Windows-x64-${{ steps.get_version.outputs.version }}
+      #     tag_name: ${{ steps.get_version.outputs.version }}
+      #     files: |
+      #       Aseprite-Windows-x64-${{ steps.get_version.outputs.version }}.zip
+      #   env:
+      #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: Aseprite-Windows-x64-${{ steps.get_version.outputs.version }}
-          tag_name: ${{ steps.get_version.outputs.version }}
-          files: |
-            Aseprite-Windows-x64-${{ steps.get_version.outputs.version }}.zip
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: Aseprite-Windows-x64
+          path: Aseprite-Windows-x64-${{ steps.get_version.outputs.version }}.zip
